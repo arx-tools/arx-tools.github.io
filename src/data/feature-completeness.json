@@ -1,6 +1,6 @@
 {
   "source": "context/editor/feature-completeness.md",
-  "updated": "2026-12-03",
+  "updated": "2026-12-23",
   "rows": [
     {
       "id": 1,
@@ -58,7 +58,7 @@
       "feature": "Anchors + links",
       "data": "FTS",
       "mode": "Generator",
-      "status": "Partial",
+      "status": "Done",
       "ticket": "",
       "note": ""
     },
@@ -208,8 +208,8 @@
       "feature": "Flat/smooth normals",
       "data": "FTS",
       "mode": "Manual",
-      "status": "Missing",
-      "ticket": "32",
+      "status": "Done",
+      "ticket": "",
       "note": ""
     },
     {
@@ -269,7 +269,7 @@
       "data": "FTS",
       "mode": "Manual",
       "status": "Missing",
-      "ticket": "40/134",
+      "ticket": "",
       "note": ""
     },
     {
@@ -338,9 +338,9 @@
       "feature": "CSG / extrude",
       "data": "FTS",
       "mode": "Manual",
-      "status": "Missing",
+      "status": "Partial",
       "ticket": "206/207",
-      "note": ""
+      "note": "CSG Operations widget for closed solids"
     },
     {
       "id": 35,
@@ -368,8 +368,8 @@
       "feature": "Entity creation",
       "data": "DLF + FTL + ASL",
       "mode": "Manual",
-      "status": "Missing",
-      "ticket": "201",
+      "status": "Done",
+      "ticket": "",
       "note": ""
     },
     {
@@ -408,7 +408,7 @@
       "feature": "Open/edit ASL script",
       "data": "ASL",
       "mode": "Manual",
-      "status": "Missing",
+      "status": "Done",
       "ticket": "",
       "note": ""
     },
@@ -429,7 +429,7 @@
       "data": "TEA",
       "mode": "Manual",
       "status": "Missing",
-      "ticket": "237",
+      "ticket": "236",
       "note": ""
     },
     {
@@ -488,7 +488,7 @@
       "feature": "Asset catalog / new entity import",
       "data": "FTL + ASL",
       "mode": "Manual",
-      "status": "Partial",
+      "status": "Done",
       "ticket": "",
       "note": ""
     },
@@ -598,8 +598,8 @@
       "feature": "Gizmo visible in the flame",
       "data": "runtime",
       "mode": "Manual",
-      "status": "Missing",
-      "ticket": "358",
+      "status": "Done",
+      "ticket": "",
       "note": ""
     },
     {
@@ -628,7 +628,7 @@
       "feature": "ASL scripts",
       "data": "ASL",
       "mode": "Manual",
-      "status": "Missing",
+      "status": "Done",
       "ticket": "",
       "note": ""
     },
@@ -638,7 +638,7 @@
       "feature": "ASL base + override script",
       "data": "ASL",
       "mode": "Manual",
-      "status": "Missing",
+      "status": "Done",
       "ticket": "",
       "note": ""
     },
@@ -828,7 +828,7 @@
       "feature": "ASL import/export",
       "data": "ASL",
       "mode": "Manual",
-      "status": "Missing",
+      "status": "Done",
       "ticket": "",
       "note": ""
     },
@@ -908,7 +908,7 @@
       "feature": "Anchor generation",
       "data": "FTS",
       "mode": "Auto",
-      "status": "Partial",
+      "status": "Done",
       "ticket": "",
       "note": ""
     },

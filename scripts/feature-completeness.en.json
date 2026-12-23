@@ -23,7 +23,8 @@
     "mind": "all"
   },
   "notes": {
-    "megjelenítés": "display"
+    "megjelenítés": "display",
+    "CSG Operations widget zárt testekre": "CSG Operations widget for closed solids"
   },
   "features": {
     "1": "FTS `cells` (polygon → cell)",
