@@ -1,0 +1,946 @@
+{
+  "source": "context/editor/feature-completeness.md",
+  "updated": "2026-12-03",
+  "rows": [
+    {
+      "id": 1,
+      "area": "Automatically generated / derived",
+      "feature": "FTS `cells` (polygon → cell)",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Auto",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 2,
+      "area": "Automatically generated / derived",
+      "feature": "FTS scene header (numbers, `Mscenepos`)",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Auto",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 3,
+      "area": "Automatically generated / derived",
+      "feature": "Portals (on flat/rooms levels)",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Auto",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 4,
+      "area": "Automatically generated / derived",
+      "feature": "Portal `room1`/`room2`/`usePortal`",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Auto",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 5,
+      "area": "Automatically generated / derived",
+      "feature": "`roomDistances` sound cache",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Auto",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 6,
+      "area": "Automatically generated / derived",
+      "feature": "Anchors + links",
+      "data": "FTS",
+      "mode": "Generator",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 7,
+      "area": "Automatically generated / derived",
+      "feature": "Cell-anchor lists",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Auto",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 8,
+      "area": "Automatically generated / derived",
+      "feature": "Baked vertex lighting",
+      "data": "FTS + LLF",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 9,
+      "area": "Automatically generated / derived",
+      "feature": "Static light palette",
+      "data": "LLF",
+      "mode": "Bake",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 10,
+      "area": "Automatically generated / derived",
+      "feature": "Texture runs/batches",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Auto",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 11,
+      "area": "Automatically generated / derived",
+      "feature": "Fire/smoke particles",
+      "data": "runtime",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 12,
+      "area": "Automatically generated / derived",
+      "feature": "Flare halo",
+      "data": "runtime",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 13,
+      "area": "Automatically generated / derived",
+      "feature": "Dynamic flicker",
+      "data": "runtime",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 14,
+      "area": "Automatically generated / derived",
+      "feature": "Missing model/texture placeholder",
+      "data": "runtime",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 15,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Face selection",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 16,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Face move/rotate/scale",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 17,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Face delete + paste",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 18,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Face creation (new polygon)",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "15",
+      "note": ""
+    },
+    {
+      "id": 19,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Vertex/edge movement",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "204/205",
+      "note": ""
+    },
+    {
+      "id": 20,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Polygon flags (NoShadow, Transparent, Glow, ...)",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "197",
+      "note": ""
+    },
+    {
+      "id": 21,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Flat/smooth normals",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "32",
+      "note": ""
+    },
+    {
+      "id": 22,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "UV editing",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 23,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Texture painting, container creation",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 24,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Groups (name, visibility, delete)",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 25,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Rooms (create, delete, name, assignment)",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 26,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Manual portal creation/deletion",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 27,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Manual anchor editing",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "40/134",
+      "note": ""
+    },
+    {
+      "id": 28,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Player spawn",
+      "data": "DLF",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 29,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Fogs (DLF `fogs`)",
+      "data": "DLF",
+      "mode": "Manual",
+      "status": "Partial",
+      "ticket": "202",
+      "note": "display"
+    },
+    {
+      "id": 30,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Paths (DLF `paths`)",
+      "data": "DLF",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "203",
+      "note": ""
+    },
+    {
+      "id": 31,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Zones (DLF `zones`)",
+      "data": "DLF",
+      "mode": "Manual",
+      "status": "Partial",
+      "ticket": "203",
+      "note": "display"
+    },
+    {
+      "id": 32,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Level background color",
+      "data": "FTS/runtime",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "329",
+      "note": ""
+    },
+    {
+      "id": 33,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "Face splitting (for collision)",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "208",
+      "note": ""
+    },
+    {
+      "id": 34,
+      "area": "Manual CRUD: world, mesh, room/portal",
+      "feature": "CSG / extrude",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "206/207",
+      "note": ""
+    },
+    {
+      "id": 35,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Entity list + selection",
+      "data": "DLF",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 36,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Entity move/rotate/drop to floor",
+      "data": "DLF",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 37,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Entity creation",
+      "data": "DLF + FTL + ASL",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "201",
+      "note": ""
+    },
+    {
+      "id": 38,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Entity delete/copy",
+      "data": "DLF + ASL",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 39,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Read/edit identifier/name",
+      "data": "DLF",
+      "mode": "Manual",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 40,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Model selection (FTL)",
+      "data": "FTL",
+      "mode": "Manual",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 41,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Open/edit ASL script",
+      "data": "ASL",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 42,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Inventory icon",
+      "data": "BMP",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 43,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Assign TEA animation",
+      "data": "TEA",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "237",
+      "note": ""
+    },
+    {
+      "id": 44,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "FTL geometry/UV editing",
+      "data": "FTL",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 45,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "FTL action points/attachments",
+      "data": "FTL",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 46,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "FTL selections (conditional geometry)",
+      "data": "FTL",
+      "mode": "Manual",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 47,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "FTL collision/physics box",
+      "data": "FTL",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 48,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Missing model sign",
+      "data": "runtime",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 49,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Asset catalog / new entity import",
+      "data": "FTL + ASL",
+      "mode": "Manual",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 50,
+      "area": "Entities (DLF + FTL + ASL + icon)",
+      "feature": "Hide `system/*` cameras",
+      "data": "DLF",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "344",
+      "note": ""
+    },
+    {
+      "id": 51,
+      "area": "Lights (LLF)",
+      "feature": "Light list, selection, fields",
+      "data": "LLF",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 52,
+      "area": "Lights (LLF)",
+      "feature": "Light move/scale (falloff)",
+      "data": "LLF",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 53,
+      "area": "Lights (LLF)",
+      "feature": "Light creation",
+      "data": "LLF",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "337",
+      "note": ""
+    },
+    {
+      "id": 54,
+      "area": "Lights (LLF)",
+      "feature": "Light delete/copy",
+      "data": "LLF",
+      "mode": "Manual",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 55,
+      "area": "Lights (LLF)",
+      "feature": "Markers, hover/pick",
+      "data": "runtime",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 56,
+      "area": "Lights (LLF)",
+      "feature": "Fire/smoke",
+      "data": "runtime",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 57,
+      "area": "Lights (LLF)",
+      "feature": "Flare",
+      "data": "runtime",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 58,
+      "area": "Lights (LLF)",
+      "feature": "Dynamic flicker",
+      "data": "runtime",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 59,
+      "area": "Lights (LLF)",
+      "feature": "Direct palette editing",
+      "data": "LLF",
+      "mode": "Manual",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 60,
+      "area": "Lights (LLF)",
+      "feature": "Gizmo visible in the flame",
+      "data": "runtime",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "358",
+      "note": ""
+    },
+    {
+      "id": 61,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "FTL model rendering",
+      "data": "FTL",
+      "mode": "Auto",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 62,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "TEA animations",
+      "data": "TEA",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 63,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "ASL scripts",
+      "data": "ASL",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 64,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "ASL base + override script",
+      "data": "ASL",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 65,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "WAV SFX",
+      "data": "WAV",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 66,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "AMB ambience",
+      "data": "AMB",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 67,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "Speech",
+      "data": "WAV",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 68,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "Interface images/HUD",
+      "data": "BMP",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "314",
+      "note": ""
+    },
+    {
+      "id": 69,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "Fonts",
+      "data": "TTF",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 70,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "Localization/text strings",
+      "data": "ASL/text",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 71,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "Menu background",
+      "data": "JPG",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "314",
+      "note": ""
+    },
+    {
+      "id": 72,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "Cutscenes/camera scenes",
+      "data": "DLF + FTL",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 73,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "Item descriptions/icons",
+      "data": "ASL + BMP",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 74,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "Quest/spell state",
+      "data": "ASL",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 75,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "NPC AI/behavior",
+      "data": "ASL",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 76,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "Physics/collision",
+      "data": "FTS",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 77,
+      "area": "Content: FTL, animation, script, sound, interface",
+      "feature": "Generic particles (spell, blood, ...)",
+      "data": "runtime",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 78,
+      "area": "Import/export and level pipeline",
+      "feature": "FTS import/export",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 79,
+      "area": "Import/export and level pipeline",
+      "feature": "LLF import/export",
+      "data": "LLF",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 80,
+      "area": "Import/export and level pipeline",
+      "feature": "DLF import/export",
+      "data": "DLF",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 81,
+      "area": "Import/export and level pipeline",
+      "feature": "FTL import/export",
+      "data": "FTL",
+      "mode": "Manual",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 82,
+      "area": "Import/export and level pipeline",
+      "feature": "TEA import/export",
+      "data": "TEA",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 83,
+      "area": "Import/export and level pipeline",
+      "feature": "ASL import/export",
+      "data": "ASL",
+      "mode": "Manual",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 84,
+      "area": "Import/export and level pipeline",
+      "feature": "Texture import/export",
+      "data": "BMP/JPG/PNG",
+      "mode": "Manual",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 85,
+      "area": "Import/export and level pipeline",
+      "feature": "ZIP + data dir handling",
+      "data": "all",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 86,
+      "area": "Import/export and level pipeline",
+      "feature": "Blank/flat level",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 87,
+      "area": "Import/export and level pipeline",
+      "feature": "History/undo/redo",
+      "data": "all",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 88,
+      "area": "Import/export and level pipeline",
+      "feature": "Asset packaging into the zip",
+      "data": "all",
+      "mode": "Auto",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 89,
+      "area": "Import/export and level pipeline",
+      "feature": "Map/level selector",
+      "data": "all",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 90,
+      "area": "Import/export and level pipeline",
+      "feature": "Room/portal generation",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 91,
+      "area": "Import/export and level pipeline",
+      "feature": "Anchor generation",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Partial",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 92,
+      "area": "Import/export and level pipeline",
+      "feature": "Lighting bake",
+      "data": "LLF",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 93,
+      "area": "Import/export and level pipeline",
+      "feature": "Statistics",
+      "data": "FTS/LLF/DLF",
+      "mode": "Auto",
+      "status": "Done",
+      "ticket": "",
+      "note": ""
+    },
+    {
+      "id": 94,
+      "area": "Import/export and level pipeline",
+      "feature": "`.scn` uniqueHeaders list",
+      "data": "FTS",
+      "mode": "Auto",
+      "status": "Missing",
+      "ticket": "",
+      "note": ""
+    }
+  ]
+}

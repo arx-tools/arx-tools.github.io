@@ -1,0 +1,256 @@
+---
+import BackToHomepage from '../../components/BackToHomepage.astro'
+import Footer from '../../components/Footer.astro'
+import Header from '../../components/Header.astro'
+import { featureCompleteness, type FeatureCompletenessStatus } from '../../data'
+import Layout from '../../layouts/Layout.astro'
+import '../../styles/feature-completeness.css'
+
+const rows = featureCompleteness.rows
+const total = rows.length
+const statusOrder: FeatureCompletenessStatus[] = ['Done', 'Auto', 'Partial', 'Missing']
+const statusCounts: Record<FeatureCompletenessStatus, number> = {
+  Done: rows.filter((row) => row.status === 'Done').length,
+  Auto: rows.filter((row) => row.status === 'Auto').length,
+  Partial: rows.filter((row) => row.status === 'Partial').length,
+  Missing: rows.filter((row) => row.status === 'Missing').length,
+}
+const modeOrder = ['Auto', 'Manual', 'Generator', 'Bake']
+const modes = [...new Set(rows.map((row) => row.mode))].sort((left, right) => {
+  const rank = (mode: string): number => {
+    const index = modeOrder.indexOf(mode)
+
+    return index === -1 ? modeOrder.length : index
+  }
+
+  return rank(left) - rank(right)
+})
+const areas = [...new Set(rows.map((row) => row.area))]
+const managed = statusCounts.Done + statusCounts.Auto
+
+/**
+ * Formats a count as a percentage of all rows.
+ *
+ * @param count The count to show.
+ * @returns The percentage with one decimal place.
+ */
+function percentOf(count: number): string {
+  return `${((count / total) * 100).toFixed(1)}%`
+}
+
+/**
+ * Escapes the text before it goes into an HTML string.
+ *
+ * @param value The plain text.
+ * @returns The text with the HTML special characters escaped.
+ */
+function escapeHtml(value: string): string {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+}
+
+/**
+ * Renders the backtick spans of the feature text as inline code.
+ *
+ * @param value The feature text of the internal inventory.
+ * @returns The text as a safe HTML string.
+ */
+function inlineCode(value: string): string {
+  return value
+    .split('`')
+    .map((part, index) => {
+      return index % 2 === 1 ? `<code>${escapeHtml(part)}</code>` : escapeHtml(part)
+    })
+    .join('')
+}
+
+/**
+ * Quotes a value for a CSS attribute selector.
+ *
+ * @param value The attribute value.
+ * @returns The value with backslashes and quotes escaped.
+ */
+function cssValue(value: string): string {
+  return value.replaceAll('\\', '\\\\').replaceAll('"', '\\"')
+}
+
+const filterCss = [
+  ...modes.map((mode) => {
+    return `.fc-controls:has(input[name="fc-mode"][value="${cssValue(mode)}"]:checked) ~ .fc-table-wrap tr:not([data-mode="${cssValue(mode)}"]) { display: none; }`
+  }),
+  ...statusOrder.map((status) => {
+    return `.fc-controls:has(input[name="fc-status"][value="${cssValue(status)}"]:checked) ~ .fc-table-wrap tr:not([data-status="${cssValue(status)}"]) { display: none; }`
+  }),
+  ...areas.map((_area, index) => {
+    return `.fc-controls:has(input[name="fc-area"][value="${index + 1}"]:checked) ~ .fc-table-wrap tr:not([data-area-id="${index + 1}"]) { display: none; }`
+  }),
+].join('\n')
+---
+
+<Layout
+  path="/editor/feature-completeness/"
+  title="Feature completeness"
+  description="How much of Arx Fatalis content and behavior the browser editor can create, edit, delete, or generate"
+>
+  <Header
+    breadcrumbs={[
+      { link: '/', label: 'Home' },
+      { link: '/editor/', label: 'Editor' },
+      { link: '/editor/feature-completeness/', label: 'Feature completeness' },
+    ]}
+  />
+
+  <main class="feature-completeness">
+    <div>
+      <h2>Feature completeness</h2>
+      <BackToHomepage />
+
+      <p class="fc-lede">
+        How much of Arx Fatalis content and behavior can the browser editor create, edit, delete, or generate? This is
+        an inventory of editing capabilities, not a roadmap and not a percentage of the game content.
+      </p>
+      <p class="fc-meta">
+        Inventory updated <time datetime={featureCompleteness.updated}>{featureCompleteness.updated}</time>. Ticket
+        references are internal tracking numbers, currently shown as text.
+      </p>
+
+      <section class="fc-summary" aria-labelledby="fc-summary-title">
+        <h3 id="fc-summary-title">Summary</h3>
+        <div class="fc-summary-grid">
+          {statusOrder.map((status) => (
+            <div class={`fc-card fc-card-${status.toLowerCase()}`}>
+              <span class="fc-card-count">{statusCounts[status]}</span>
+              <span class="fc-card-label">{status}</span>
+              <span class="fc-card-percent">{percentOf(statusCounts[status])}</span>
+            </div>
+          ))}
+        </div>
+        <p class="fc-summary-extra">
+          Managed in some way (Done + Auto): <strong>{managed}</strong> / {total} ({percentOf(managed)}). Manually
+          editable (Done): <strong>{statusCounts.Done}</strong> / {total} ({percentOf(statusCounts.Done)}).
+        </p>
+      </section>
+
+      <details class="fc-status-help">
+        <summary>What do the statuses mean?</summary>
+        <dl class="fc-status-legend">
+          <div>
+            <dt>Done</dt>
+            <dd>Can be created, edited, deleted, and exported in the editor.</dd>
+          </div>
+          <div>
+            <dt>Auto</dt>
+            <dd>Generated automatically by the editor or a generator, not manually editable.</dd>
+          </div>
+          <div>
+            <dt>Partial</dt>
+            <dd>
+              Only read, selection, or transform; only one direction (for example load but not write); or
+              generator-side.
+            </dd>
+          </div>
+          <div>
+            <dt>Missing</dt>
+            <dd>No editor support yet.</dd>
+          </div>
+        </dl>
+        <p class="fc-status-note">
+          Done does not mean every edge case is tested; the rows describe the main editing path.
+        </p>
+      </details>
+
+      <h3 id="fc-table-title">Capabilities</h3>
+      <form class="fc-controls" aria-label="Feature completeness filters">
+        <div class="fc-filter-row" role="group" aria-labelledby="fc-mode-label">
+          <span class="fc-filter-label" id="fc-mode-label">
+            Mode
+          </span>
+          <label class="fc-filter-option">
+            <input type="radio" name="fc-mode" value="all" checked />
+            <span>All</span>
+          </label>
+          {modes.map((mode) => (
+            <label class="fc-filter-option">
+              <input type="radio" name="fc-mode" value={mode} />
+              <span>{mode}</span>
+            </label>
+          ))}
+        </div>
+        <div class="fc-filter-row" role="group" aria-labelledby="fc-status-label">
+          <span class="fc-filter-label" id="fc-status-label">
+            Status
+          </span>
+          <label class="fc-filter-option">
+            <input type="radio" name="fc-status" value="all" checked />
+            <span>All</span>
+          </label>
+          {statusOrder.map((status) => (
+            <label class="fc-filter-option">
+              <input type="radio" name="fc-status" value={status} />
+              <span>{status}</span>
+            </label>
+          ))}
+        </div>
+        <div class="fc-filter-row" role="group" aria-labelledby="fc-area-label">
+          <span class="fc-filter-label" id="fc-area-label">
+            Area
+          </span>
+          <label class="fc-filter-option">
+            <input type="radio" name="fc-area" value="all" checked />
+            <span>All</span>
+          </label>
+          {areas.map((area, index) => (
+            <label class="fc-filter-option">
+              <input type="radio" name="fc-area" value={String(index + 1)} />
+              <span>{area}</span>
+            </label>
+          ))}
+        </div>
+        <button class="fc-reset" type="reset">
+          Reset filters
+        </button>
+      </form>
+
+      <div class="fc-table-wrap">
+        <table class="fc-table" aria-labelledby="fc-table-title">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Feature</th>
+              <th scope="col">Area</th>
+              <th scope="col">Data</th>
+              <th scope="col">Mode</th>
+              <th scope="col">Status</th>
+              <th scope="col">Ticket / note</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr data-mode={row.mode} data-status={row.status} data-area-id={areas.indexOf(row.area) + 1}>
+                <td class="fc-id">{row.id}</td>
+                <td set:html={inlineCode(row.feature)} />
+                <td>{row.area}</td>
+                <td>{row.data}</td>
+                <td>{row.mode}</td>
+                <td>
+                  <span class={`fc-status fc-status-${row.status.toLowerCase()}`}>{row.status}</span>
+                </td>
+                <td class="fc-ticket">
+                  {row.ticket}
+                  {row.ticket !== '' && row.note !== '' ? ` (${row.note})` : row.note}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="fc-note">
+        The table is generated from the internal feature completeness inventory, so the rows and the summary stay in
+        sync with it. The filters are CSS-only; no script runs on this page.
+      </p>
+    </div>
+  </main>
+
+  <Footer />
+  <style is:inline set:html={`${filterCss}\n`} />
+</Layout>

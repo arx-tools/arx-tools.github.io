@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import _featureCompleteness from './feature-completeness.json'
 import _maps from './maps.json'
 import _mods from './mods.json'
 import _tools from './tools.json'
@@ -54,6 +55,37 @@ export const toolSchema = z.object({
 })
 export type ToolData = z.infer<typeof toolSchema>
 
+export const featureCompletenessStatusSchema = z.enum(['Done', 'Auto', 'Partial', 'Missing'])
+export type FeatureCompletenessStatus = z.infer<typeof featureCompletenessStatusSchema>
+
+export const featureCompletenessModeSchema = z.enum(['Auto', 'Manual', 'Generator', 'Bake'])
+export type FeatureCompletenessMode = z.infer<typeof featureCompletenessModeSchema>
+
+export const featureCompletenessRowSchema = z.object({
+  id: z.number().int().positive(),
+  area: z.string().min(1),
+  feature: z.string().min(1),
+  data: z.string().min(1),
+  mode: featureCompletenessModeSchema,
+  status: featureCompletenessStatusSchema,
+  ticket: z.string(),
+  note: z.string(),
+})
+export type FeatureCompletenessRow = z.infer<typeof featureCompletenessRowSchema>
+
+export const featureCompletenessDocumentSchema = z.object({
+  source: z.string().min(1),
+  updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  rows: z
+    .array(featureCompletenessRowSchema)
+    .min(1)
+    .refine((rows) => {
+      return new Set(rows.map((row) => row.id)).size === rows.length
+    }, 'the feature completeness rows have duplicate ids'),
+})
+export type FeatureCompletenessDocument = z.infer<typeof featureCompletenessDocumentSchema>
+
 export const modsByType = modsByTypeSchema.parse(_mods)
 export const maps = z.array(mapSchema).parse(_maps)
 export const tools = z.array(toolSchema).parse(_tools)
+export const featureCompleteness = featureCompletenessDocumentSchema.parse(_featureCompleteness)

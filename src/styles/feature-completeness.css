@@ -1,0 +1,282 @@
+.feature-completeness > div {
+  width: min(1200px, 100%);
+}
+
+.feature-completeness p {
+  margin-top: 0.9em;
+}
+
+.feature-completeness h3 {
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+}
+
+.feature-completeness .fc-lede {
+  max-width: 85ch;
+  line-height: 1.45;
+}
+
+.feature-completeness code {
+  padding: 0 0.25em;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--cornsilk);
+}
+
+.feature-completeness .fc-meta,
+.feature-completeness .fc-note {
+  font-size: 0.9em;
+  color: #f0e6c8;
+}
+
+.feature-completeness .fc-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7em;
+  margin-top: 0.8em;
+}
+
+.feature-completeness .fc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  padding: 0.75em 0.9em;
+  border: 1px solid var(--kobicha);
+  border-top-width: 4px;
+  border-radius: 4px;
+  background: rgba(15, 7, 4, 0.72);
+}
+
+.feature-completeness .fc-card-auto {
+  border-top-color: hsl(188, 45%, 48%);
+}
+
+.feature-completeness .fc-card-done {
+  border-top-color: hsl(111, 42%, 46%);
+}
+
+.feature-completeness .fc-card-partial {
+  border-top-color: hsl(35, 72%, 52%);
+}
+
+.feature-completeness .fc-card-missing {
+  border-top-color: hsl(5, 60%, 53%);
+}
+
+.feature-completeness .fc-card-count {
+  font-family: serif;
+  font-size: 2.1em;
+  line-height: 1;
+}
+
+.feature-completeness .fc-card-label {
+  font-weight: bold;
+}
+
+.feature-completeness .fc-card-percent {
+  font-size: 0.9em;
+  color: #e4d7b5;
+}
+
+.feature-completeness .fc-summary-extra {
+  font-size: 0.92em;
+  color: #f0e6c8;
+}
+
+.feature-completeness .fc-status-help {
+  margin-top: 1em;
+  padding: 0.65em 0.9em;
+  border: 1px solid var(--kobicha);
+  border-radius: 4px;
+  background: rgba(15, 7, 4, 0.65);
+}
+
+.feature-completeness .fc-status-help summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.feature-completeness .fc-status-legend {
+  display: grid;
+  gap: 0.35em;
+  margin: 0.8em 0 0;
+}
+
+.feature-completeness .fc-status-legend > div {
+  display: grid;
+  grid-template-columns: 4.5em 1fr;
+  gap: 0.6em;
+}
+
+.feature-completeness .fc-status-legend dt {
+  font-weight: bold;
+}
+
+.feature-completeness .fc-status-legend dd {
+  margin: 0;
+}
+
+.feature-completeness .fc-status-note {
+  font-size: 0.9em;
+  color: #e4d7b5;
+}
+
+.feature-completeness .fc-controls {
+  display: grid;
+  gap: 0.65em;
+  padding: 0.8em 0.9em;
+  border: 1px solid var(--kobicha);
+  border-radius: 4px;
+  background: rgba(15, 7, 4, 0.72);
+}
+
+.feature-completeness .fc-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.feature-completeness .fc-filter-label {
+  flex: 0 0 4.5em;
+  font-size: 0.82em;
+  font-weight: bold;
+  color: #f0e6c8;
+}
+
+.feature-completeness .fc-filter-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2em 0.55em;
+  border: 1px solid var(--kobicha);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  font-size: 0.78em;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.feature-completeness .fc-filter-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.feature-completeness .fc-filter-option:has(input:checked) {
+  background: var(--kobicha);
+  border-color: var(--cornsilk);
+  color: var(--cornsilk);
+}
+
+.feature-completeness .fc-filter-option:has(input:focus-visible) {
+  outline: 2px solid var(--cornsilk);
+  outline-offset: 2px;
+}
+
+.feature-completeness .fc-reset {
+  justify-self: start;
+  padding: 0.35em 0.7em;
+  border: 1px solid var(--kobicha);
+  border-radius: 3px;
+  background: var(--bistre);
+  color: var(--cornsilk);
+  font: inherit;
+  font-size: 0.8em;
+  cursor: pointer;
+}
+
+.feature-completeness .fc-reset:hover {
+  background: var(--kobicha);
+}
+
+.feature-completeness .fc-table-wrap {
+  margin-top: 0.8em;
+  overflow-x: auto;
+  border: 1px solid var(--kobicha);
+  border-radius: 4px;
+  background: rgba(15, 7, 4, 0.78);
+}
+
+.feature-completeness .fc-table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  font-size: 0.82em;
+  line-height: 1.35;
+}
+
+.feature-completeness .fc-table th,
+.feature-completeness .fc-table td {
+  padding: 0.45em 0.55em;
+  border-bottom: 1px solid rgba(252, 240, 207, 0.14);
+  text-align: left;
+  vertical-align: top;
+}
+
+.feature-completeness .fc-table thead th {
+  background: var(--bistre);
+  color: var(--cornsilk);
+  font-size: 0.92em;
+}
+
+.feature-completeness .fc-table tbody tr:nth-child(even) {
+  background: rgba(252, 240, 207, 0.04);
+}
+
+.feature-completeness .fc-table tbody tr:hover {
+  background: rgba(252, 240, 207, 0.1);
+}
+
+.feature-completeness .fc-table td:nth-child(2) {
+  min-width: 17em;
+}
+
+.feature-completeness .fc-id {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #e4d7b5;
+}
+
+.feature-completeness .fc-ticket {
+  white-space: nowrap;
+}
+
+.feature-completeness .fc-status {
+  display: inline-block;
+  padding: 0.1em 0.45em;
+  border-radius: 3px;
+  font-size: 0.9em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.feature-completeness .fc-status-auto {
+  background: hsl(188, 45%, 28%);
+}
+
+.feature-completeness .fc-status-done {
+  background: hsl(111, 42%, 27%);
+}
+
+.feature-completeness .fc-status-partial {
+  background: hsl(35, 72%, 30%);
+}
+
+.feature-completeness .fc-status-missing {
+  background: hsl(5, 60%, 32%);
+}
+
+@media (max-width: 760px) {
+  .feature-completeness .fc-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-completeness .fc-filter-label {
+    flex-basis: 100%;
+  }
+
+  .feature-completeness .fc-status-legend > div {
+    grid-template-columns: 4em 1fr;
+  }
+}

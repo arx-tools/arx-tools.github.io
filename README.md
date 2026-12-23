@@ -49,9 +49,15 @@ component:
 | `src/data/mods.json`  | the mods, grouped by category (`vanilla fix`, `challenge`, `meme`, `other`)   |
 | `src/data/tools.json` | the tools of the `/tools/` page                                               |
 
-`src/data/index.ts` validates all three with [zod](https://zod.dev) at build time: a missing
+`src/data/index.ts` validates the data files with [zod](https://zod.dev) at build time: a missing
 field, a mistyped category or a link which is not a URL fails the build instead of silently
 dropping an item from a page.
+
+`src/data/feature-completeness.json` powers the `/editor/feature-completeness/` page. It is generated
+from the internal feature completeness inventory (`context/editor/feature-completeness.md` in the
+`.infos` repository) by `npm run feature-completeness`; the English labels live in
+`scripts/feature-completeness.en.json`. The generated JSON is committed, so the site build stays
+offline. The filters on that page are CSS-only.
 
 | directory         | what it is                                                            |
 | ----------------- | --------------------------------------------------------------------- |

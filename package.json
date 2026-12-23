@@ -8,6 +8,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "feature-completeness": "node scripts/feature-completeness.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {
