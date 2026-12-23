@@ -106,7 +106,8 @@ const filterCss = [
 
       <p class="fc-lede">
         How much of Arx Fatalis content and behavior can the browser editor create, edit, delete, or generate? This is
-        an inventory of editing capabilities, not a roadmap and not a percentage of the game content.
+        an inventory of editing capabilities, not a roadmap and not a percentage of the game content. The editor is
+        WYSIWYG and auto-generated: its user never edits binary file contents by hand, and only <code>ASL</code> and <code>.rooms</code> scripts are edited as text.
       </p>
       <p class="fc-meta">
         Inventory updated <time datetime={featureCompleteness.updated}>{featureCompleteness.updated}</time>. Ticket
@@ -135,7 +136,7 @@ const filterCss = [
         <dl class="fc-status-legend">
           <div>
             <dt>Done</dt>
-            <dd>Can be created, edited, deleted, and exported in the editor.</dd>
+            <dd>Can be created, edited, deleted, and exported in the editor through its UI, or generated from editable data.</dd>
           </div>
           <div>
             <dt>Auto</dt>
@@ -154,7 +155,9 @@ const filterCss = [
           </div>
         </dl>
         <p class="fc-status-note">
-          Done does not mean every edge case is tested; the rows describe the main editing path.
+          Done does not mean every edge case is tested; the rows describe the main editing path. Manual means edited
+          in the editor's UI, not by hand-editing the file. The inventory counts no manual binary file editing as
+          support; only <code>ASL</code> and <code>.rooms</code> scripts are edited as text.
         </p>
       </details>
 

@@ -88,7 +88,7 @@
       "feature": "Static light palette",
       "data": "LLF",
       "mode": "Bake",
-      "status": "Partial",
+      "status": "Done",
       "ticket": "",
       "note": ""
     },
@@ -579,16 +579,6 @@
       "data": "runtime",
       "mode": "Auto",
       "status": "Done",
-      "ticket": "",
-      "note": ""
-    },
-    {
-      "id": 59,
-      "area": "Lights (LLF)",
-      "feature": "Direct palette editing",
-      "data": "LLF",
-      "mode": "Manual",
-      "status": "Partial",
       "ticket": "",
       "note": ""
     },
