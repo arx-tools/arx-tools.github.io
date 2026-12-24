@@ -24,7 +24,8 @@
   },
   "notes": {
     "megjelenítés": "display",
-    "CSG Operations widget zárt testekre": "CSG Operations widget for closed solids"
+    "CSG Operations widget zárt testekre": "CSG Operations widget for closed solids",
+    "az importált archívum assetjei megmaradnak": "the assets of an imported archive are kept"
   },
   "features": {
     "1": "FTS `cells` (polygon → cell)",
@@ -110,7 +111,7 @@
     "82": "TEA import/export",
     "83": "ASL import/export",
     "84": "Texture import/export",
-    "85": "ZIP + data dir handling",
+    "85": "Archive + data dir handling",
     "86": "Blank/flat level",
     "87": "History/undo/redo",
     "88": "Asset packaging into the zip",

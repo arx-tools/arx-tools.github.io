@@ -1,6 +1,6 @@
 {
   "source": "context/editor/feature-completeness.md",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "rows": [
     {
       "id": 1,
@@ -835,11 +835,11 @@
     {
       "id": 85,
       "area": "Import/export and level pipeline",
-      "feature": "ZIP + data dir handling",
+      "feature": "Archive + data dir handling",
       "data": "all",
       "mode": "Auto",
       "status": "Done",
-      "ticket": "",
+      "ticket": "116",
       "note": ""
     },
     {
@@ -869,8 +869,8 @@
       "data": "all",
       "mode": "Auto",
       "status": "Partial",
-      "ticket": "",
-      "note": ""
+      "ticket": "510",
+      "note": "the assets of an imported archive are kept"
     },
     {
       "id": 89,
