@@ -1,0 +1,54 @@
+---
+import WikiLayout from '../../layouts/WikiLayout.astro'
+import { getWikiArticle, wikiPages, wikiSource } from '../../wiki'
+
+const overview = getWikiArticle('Arx_scripting_language')
+const commandCount = wikiPages.filter((page) => page.kind === 'command').length
+const eventCount = wikiPages.filter((page) => page.kind === 'event').length
+const variableCount = wikiPages.filter((page) => page.kind === 'variable').length
+const categoryCount = wikiPages.filter((page) => page.kind === 'category').length
+---
+
+<WikiLayout
+  path="/wiki/"
+  title="Arx Libertatis Wiki"
+  description="The archived Arx Libertatis Wiki scripting reference: commands, events and variables"
+  breadcrumbs={[
+    { link: '/', label: 'Home' },
+    { link: '/wiki/', label: 'Wiki' },
+  ]}
+  showNav={false}
+>
+  <p>
+    The scripting reference from the Arx Libertatis Wiki. The old wiki is no longer reachable, so its pages were
+    restored from the Wayback Machine snapshot of {wikiSource.snapshotDate} and rebuilt in this site's design.
+  </p>
+
+  <p>
+    This first section covers the Arx Scripting Language (ASL): the language overview, every command and event page, and
+    the variables. The rest of the old wiki can follow later.
+  </p>
+
+  <ul class="toc">
+    <li>
+      <a href="/wiki/scripting/">Scripting reference</a>
+      <span>{overview.summary}</span>
+    </li>
+    <li>
+      <a href="/wiki/scripting/commands/">Commands</a>
+      <span>{commandCount} command pages: syntax, flags, parameters and the command catalogue.</span>
+    </li>
+    <li>
+      <a href="/wiki/scripting/events/">Events</a>
+      <span>{eventCount} event pages: syntax, sender, target, execution and the event list.</span>
+    </li>
+    <li>
+      <a href="/wiki/scripting/variables/">Variables</a>
+      <span>{variableCount} variable pages and the tables of the system, global and entity variables.</span>
+    </li>
+    <li>
+      <a href="/wiki/scripting/categories/">Categories</a>
+      <span>{categoryCount} script categories, including the command and variable groups.</span>
+    </li>
+  </ul>
+</WikiLayout>

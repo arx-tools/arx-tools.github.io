@@ -1,0 +1,31 @@
+---
+import type { WikiArticlePage } from '../data'
+import { categoryLabel, wikiPageById } from '../wiki'
+
+interface Props {
+  page: WikiArticlePage
+}
+
+const { page } = Astro.props
+---
+
+<div class="wiki-content" set:html={page.content} />
+
+{page.categories.length > 0 && (
+  <p class="wiki-tags">
+    <span class="wiki-tags-label">Categories:</span>{' '}
+    {page.categories.map((category, index) => {
+      const categoryPage = wikiPageById.get(category)
+      return (
+        <>
+          {index > 0 && ' · '}
+          {categoryPage !== undefined ? (
+            <a href={categoryPage.path}>{categoryLabel(category)}</a>
+          ) : (
+            <span>{categoryLabel(category)}</span>
+          )}
+        </>
+      )
+    })}
+  </p>
+)}

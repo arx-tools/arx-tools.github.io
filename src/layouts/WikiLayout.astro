@@ -1,0 +1,45 @@
+---
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import WikiAttribution from '../components/WikiAttribution.astro'
+import WikiNav from '../components/WikiNav.astro'
+import Layout from './Layout.astro'
+import '../styles/wiki.css'
+
+interface Breadcrumb {
+  link: string
+  label: string
+}
+
+interface SourcePage {
+  title: string
+  archiveUrl: string
+}
+
+interface Props {
+  path: string
+  title: string
+  description: string
+  breadcrumbs: Breadcrumb[]
+  active?: string
+  showNav?: boolean
+  sourcePage?: SourcePage
+}
+
+const { path, title, description, breadcrumbs, active, showNav = true, sourcePage } = Astro.props
+---
+
+<Layout path={path} title={title} description={description}>
+  <Header breadcrumbs={breadcrumbs} />
+
+  <main class="wiki">
+    <div>
+      <h2>{title}</h2>
+      {showNav && <WikiNav active={active} />}
+      <slot />
+      <WikiAttribution page={sourcePage} />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

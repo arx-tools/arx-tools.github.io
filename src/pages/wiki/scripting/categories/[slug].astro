@@ -1,0 +1,77 @@
+---
+import WikiLayout from '../../../../layouts/WikiLayout.astro'
+import type { WikiCategoryPage } from '../../../../data'
+import { categoryLabel, getWikiPage, metaDescription, wikiPages } from '../../../../wiki'
+
+export function getStaticPaths() {
+  return wikiPages
+    .filter((page): page is WikiCategoryPage => page.kind === 'category')
+    .map((page) => {
+      return { params: { slug: page.slug }, props: { page } }
+    })
+}
+
+interface Props {
+  page: WikiCategoryPage
+}
+
+const { page } = Astro.props
+const members = page.members.map((id) => {
+  return getWikiPage(id)
+})
+const subcategories = page.subcategories.map((id) => {
+  return getWikiPage(id)
+})
+---
+
+<WikiLayout
+  path={page.path}
+  title={page.title}
+  description={metaDescription(page.summary)}
+  breadcrumbs={[
+    { link: '/', label: 'Home' },
+    { link: '/wiki/', label: 'Wiki' },
+    { link: '/wiki/scripting/', label: 'Scripting' },
+    { link: '/wiki/scripting/categories/', label: 'Categories' },
+    { link: page.path, label: categoryLabel(page.id) },
+  ]}
+  sourcePage={page}
+>
+  <div class="wiki-content">
+    <Fragment set:html={page.description} />
+
+    {subcategories.length > 0 && (
+      <>
+        <h3>
+          Subcategories <span class="wiki-category-count">({subcategories.length})</span>
+        </h3>
+        <ul class="wiki-category-subcategories">
+          {subcategories.map((subcategory) => {
+            return (
+              <li>
+                <a href={subcategory.path}>{categoryLabel(subcategory.id)}</a>
+              </li>
+            )
+          })}
+        </ul>
+      </>
+    )}
+
+    <h3>
+      Pages <span class="wiki-category-count">({members.length})</span>
+    </h3>
+    {members.length > 0 ? (
+      <ul class="wiki-category-pages">
+        {members.map((member) => {
+          return (
+            <li>
+              <a href={member.path}>{member.title}</a>
+            </li>
+          )
+        })}
+      </ul>
+    ) : (
+      <p>This category contains no pages.</p>
+    )}
+  </div>
+</WikiLayout>

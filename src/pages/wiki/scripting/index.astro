@@ -1,0 +1,22 @@
+---
+import WikiArticle from '../../../components/WikiArticle.astro'
+import WikiLayout from '../../../layouts/WikiLayout.astro'
+import { getWikiArticle, metaDescription } from '../../../wiki'
+
+const page = getWikiArticle('Arx_scripting_language')
+---
+
+<WikiLayout
+  path={page.path}
+  title={page.title}
+  description={metaDescription(page.summary)}
+  breadcrumbs={[
+    { link: '/', label: 'Home' },
+    { link: '/wiki/', label: 'Wiki' },
+    { link: '/wiki/scripting/', label: 'Scripting' },
+  ]}
+  active="overview"
+  sourcePage={page}
+>
+  <WikiArticle page={page} />
+</WikiLayout>

@@ -1,0 +1,38 @@
+---
+import WikiArticle from '../../../../components/WikiArticle.astro'
+import WikiLayout from '../../../../layouts/WikiLayout.astro'
+import type { WikiEntryPage } from '../../../../data'
+import { getWikiArticle, metaDescription, wikiPages } from '../../../../wiki'
+
+export function getStaticPaths() {
+  return wikiPages
+    .filter((page): page is WikiEntryPage => page.kind === 'command')
+    .map((page) => {
+      return { params: { slug: page.slug }, props: { page } }
+    })
+}
+
+interface Props {
+  page: WikiEntryPage
+}
+
+const { page } = Astro.props
+const overview = getWikiArticle('Script:Commands')
+---
+
+<WikiLayout
+  path={page.path}
+  title={page.title}
+  description={metaDescription(page.summary)}
+  breadcrumbs={[
+    { link: '/', label: 'Home' },
+    { link: '/wiki/', label: 'Wiki' },
+    { link: '/wiki/scripting/', label: 'Scripting' },
+    { link: overview.path, label: 'Commands' },
+    { link: page.path, label: page.title },
+  ]}
+  active="commands"
+  sourcePage={page}
+>
+  <WikiArticle page={page} />
+</WikiLayout>

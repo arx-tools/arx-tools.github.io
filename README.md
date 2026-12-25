@@ -59,6 +59,13 @@ from the internal feature completeness inventory (`context/editor/feature-comple
 `scripts/feature-completeness.en.json`. The generated JSON is committed, so the site build stays
 offline. The filters on that page are CSS-only.
 
+`src/data/wiki-scripting.json` powers the `/wiki/scripting/` pages: the archived scripting pages of
+the old Arx Libertatis Wiki (197 pages from the 2026-07-17 Wayback Machine snapshot). The data is
+generated from the local archive by `.infos/experiments/arx-wiki-site/extract.py`; the generated
+JSON and the content images in `public/wiki/script/images/` are committed, so the site build stays
+offline. The wiki text is licensed under the GNU Free Documentation License 1.3 or later and every
+wiki page carries the attribution.
+
 | directory         | what it is                                                            |
 | ----------------- | --------------------------------------------------------------------- |
 | `src/pages/`      | the pages, one file per route (`/maps/` is `maps.astro`)              |

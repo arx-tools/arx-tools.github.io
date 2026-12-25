@@ -1,0 +1,23 @@
+---
+import WikiArticle from '../../../../components/WikiArticle.astro'
+import WikiLayout from '../../../../layouts/WikiLayout.astro'
+import { getWikiArticle, metaDescription } from '../../../../wiki'
+
+const page = getWikiArticle('Script:Commands')
+---
+
+<WikiLayout
+  path={page.path}
+  title={page.title}
+  description={metaDescription(page.summary)}
+  breadcrumbs={[
+    { link: '/', label: 'Home' },
+    { link: '/wiki/', label: 'Wiki' },
+    { link: '/wiki/scripting/', label: 'Scripting' },
+    { link: '/wiki/scripting/commands/', label: 'Commands' },
+  ]}
+  active="commands"
+  sourcePage={page}
+>
+  <WikiArticle page={page} />
+</WikiLayout>

@@ -3,6 +3,7 @@ import _featureCompleteness from './feature-completeness.json'
 import _maps from './maps.json'
 import _mods from './mods.json'
 import _tools from './tools.json'
+import _wikiScripting from './wiki-scripting.json'
 
 // The content of the site is data, not code: adding a map, a mod or a tool is a JSON edit.
 // Every file is validated here at build time, so a typo (a missing field, a mistyped
@@ -85,7 +86,85 @@ export const featureCompletenessDocumentSchema = z.object({
 })
 export type FeatureCompletenessDocument = z.infer<typeof featureCompletenessDocumentSchema>
 
+const wikiSourceSchema = z.object({
+  wiki: z.url(),
+  snapshot: z.string().regex(/^\d{14}$/),
+  snapshotDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  license: z.string().min(1),
+  licenseUrl: z.url(),
+})
+export type WikiSource = z.infer<typeof wikiSourceSchema>
+
+const wikiPageCommonSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  path: z.string().regex(/^\/wiki\//),
+  summary: z.string(),
+  categories: z.array(z.string()),
+  sourceUrl: z.url(),
+  archiveUrl: z.url(),
+  captureTimestamp: z.string().regex(/^\d{14}$/),
+  slug: z.string().min(1).optional(),
+})
+
+const wikiEntryPageSchema = wikiPageCommonSchema.extend({
+  kind: z.enum(['command', 'event', 'variable']),
+  slug: z.string().min(1),
+  content: z.string().min(1),
+  images: z.array(z.string()),
+  context: z.string().optional(),
+  usage: z.string().optional(),
+})
+export type WikiEntryPage = z.infer<typeof wikiEntryPageSchema>
+
+const wikiOverviewPageSchema = wikiPageCommonSchema.extend({
+  kind: z.literal('overview'),
+  content: z.string().min(1),
+  images: z.array(z.string()),
+  context: z.string().optional(),
+  usage: z.string().optional(),
+})
+export type WikiOverviewPage = z.infer<typeof wikiOverviewPageSchema>
+
+const wikiCategoryPageSchema = wikiPageCommonSchema.extend({
+  kind: z.literal('category'),
+  slug: z.string().min(1),
+  description: z.string().min(1),
+  members: z.array(z.string()),
+  subcategories: z.array(z.string()),
+})
+export type WikiCategoryPage = z.infer<typeof wikiCategoryPageSchema>
+
+const wikiPageSchema = z.union([wikiEntryPageSchema, wikiOverviewPageSchema, wikiCategoryPageSchema])
+export type WikiPage = z.infer<typeof wikiPageSchema>
+export type WikiArticlePage = WikiEntryPage | WikiOverviewPage
+
+const wikiScriptingDocumentSchema = z
+  .object({
+    source: wikiSourceSchema,
+    pageCount: z.number().int().positive(),
+    pages: z.array(wikiPageSchema),
+  })
+  .refine((document) => {
+    return new Set(document.pages.map((page) => page.id)).size === document.pages.length
+  }, 'the wiki pages have duplicate ids')
+  .refine((document) => {
+    return new Set(document.pages.map((page) => page.path)).size === document.pages.length
+  }, 'the wiki pages have duplicate paths')
+  .refine((document) => {
+    return document.pages.length === document.pageCount
+  }, 'the wiki page count does not match the page list')
+  .refine((document) => {
+    const ids = new Set(document.pages.map((page) => page.id))
+
+    return document.pages.every((page) => {
+      return page.kind !== 'category' || [...page.members, ...page.subcategories].every((member) => ids.has(member))
+    })
+  }, 'a wiki category references a page which is not in the archive')
+export type WikiScriptingDocument = z.infer<typeof wikiScriptingDocumentSchema>
+
 export const modsByType = modsByTypeSchema.parse(_mods)
 export const maps = z.array(mapSchema).parse(_maps)
 export const tools = z.array(toolSchema).parse(_tools)
 export const featureCompleteness = featureCompletenessDocumentSchema.parse(_featureCompleteness)
+export const wikiScripting = wikiScriptingDocumentSchema.parse(_wikiScripting)

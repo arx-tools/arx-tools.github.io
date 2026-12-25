@@ -1,0 +1,31 @@
+---
+import { wikiSource } from '../wiki'
+
+interface SourcePage {
+  title: string
+  archiveUrl: string
+}
+
+interface Props {
+  page?: SourcePage
+}
+
+const { page } = Astro.props
+---
+
+<p class="wiki-attribution">
+  {page !== undefined && (
+    <>
+      Source:{' '}
+      <a href={page.archiveUrl} target="_blank" rel="noopener noreferrer">
+        {page.title}
+      </a>{' '}
+      on the Arx Libertatis Wiki (snapshot {wikiSource.snapshotDate}).{' '}
+    </>
+  )}
+  Text adapted from the Arx Libertatis Wiki, licensed under the{' '}
+  <a href={wikiSource.licenseUrl} target="_blank" rel="noopener noreferrer">
+    {wikiSource.license}
+  </a>
+  .
+</p>

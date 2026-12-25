@@ -1,0 +1,43 @@
+---
+import WikiLayout from '../../../../layouts/WikiLayout.astro'
+import { categoryLabel, wikiPages } from '../../../../wiki'
+
+const categories = wikiPages
+  .filter((page) => page.kind === 'category')
+  .sort((left, right) => left.title.localeCompare(right.title, 'en'))
+---
+
+<WikiLayout
+  path="/wiki/scripting/categories/"
+  title="Categories"
+  description="The categories of the archived Arx scripting wiki pages"
+  breadcrumbs={[
+    { link: '/', label: 'Home' },
+    { link: '/wiki/', label: 'Wiki' },
+    { link: '/wiki/scripting/', label: 'Scripting' },
+    { link: '/wiki/scripting/categories/', label: 'Categories' },
+  ]}
+>
+  <div class="wiki-content">
+    <p>
+      The categories of the scripting pages. Every category page lists its members and its subcategories, just like the
+      category pages of the old wiki.
+    </p>
+
+    <ul class="wiki-index">
+      {categories.map((category) => {
+        const members = category.kind === 'category' ? category.members.length : 0
+        const subcategories = category.kind === 'category' ? category.subcategories.length : 0
+        return (
+          <li>
+            <a href={category.path}>{categoryLabel(category.id)}</a>{' '}
+            <span class="wiki-index-count">
+              ({members} {members === 1 ? 'page' : 'pages'}, {subcategories}{' '}
+              {subcategories === 1 ? 'subcategory' : 'subcategories'})
+            </span>
+          </li>
+        )
+      })}
+    </ul>
+  </div>
+</WikiLayout>

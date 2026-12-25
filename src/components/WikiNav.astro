@@ -1,0 +1,23 @@
+---
+import { scriptingSections } from '../wiki'
+
+interface Props {
+  active?: string
+}
+
+const { active } = Astro.props
+---
+
+<nav class="wiki-nav" aria-label="Scripting wiki">
+  {scriptingSections.map((section) => {
+    return (
+      <a
+        href={section.path}
+        class:list={[{ active: section.key === active }]}
+        aria-current={section.key === active ? 'page' : undefined}
+      >
+        {section.label}
+      </a>
+    )
+  })}
+</nav>
